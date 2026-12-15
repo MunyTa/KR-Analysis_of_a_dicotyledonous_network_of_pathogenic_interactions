@@ -1,0 +1,256 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[      9206,        246]
+NotebookOptionsPosition[      8091,        221]
+NotebookOutlinePosition[      8549,        239]
+CellTagsIndexPosition[      8506,        236]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["\:041f\:0440\:043e\:0432\:0435\:0440\:043a\:0430 \:0432\:043b\:0438\
+\:044f\:043d\:0438\:044f \:0432\:0435\:0441\:043e\:0432 \:0440\:0451\:0431\
+\:0435\:0440", "Title",ExpressionUUID->"8e7ee6b6-c948-1d4a-99ce-95c6919aa984"],
+
+Cell["\:0418\:0441\:0445\:043e\:0434\:043d\:044b\:0439 \:0433\:0440\:0430\
+\:0444", "Subsection",ExpressionUUID->"a5bc6203-288d-0a41-bc3d-154931a4d99c"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"g", "=", 
+   RowBox[{
+   "ResourceData", "[", "\"\<Bipartite Diseasome Network\>\"", "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"diseases", "=", 
+   RowBox[{"Select", "[", 
+    RowBox[{
+     RowBox[{"VertexList", "[", "g", "]"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"AnnotationValue", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"g", ",", "#1"}], "}"}], ",", "\"\<Type\>\""}], "]"}], 
+       "===", "\"\<Disease\>\""}], "&"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"genes", "=", 
+   RowBox[{"Select", "[", 
+    RowBox[{
+     RowBox[{"VertexList", "[", "g", "]"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"AnnotationValue", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"g", ",", "#1"}], "}"}], ",", "\"\<Type\>\""}], "]"}], 
+       "===", "\"\<Entrez\>\""}], "&"}]}], "]"}]}], ";"}]}], "Input",
+ CellLabel->"In[1]:=",ExpressionUUID->"14085cff-3734-fb41-9b31-022dab289207"],
+
+Cell["\:0427\:0438\:0441\:043b\:043e \:043e\:0431\:0449\:0438\:0445 \:0433\
+\:0435\:043d\:043e\:0432 \:043a\:0430\:043a \:0432\:0435\:0441 \:0440\:0435\
+\:0431\:0440\:0430", "Subsection",ExpressionUUID->"a724c5ff-977e-794f-8b31-\
+9f4b0267c00e"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"neighbors", "[", "v_", "]"}], ":=", 
+   RowBox[{"DeleteCases", "[", 
+    RowBox[{
+     RowBox[{"VertexOutComponent", "[", 
+      RowBox[{"g", ",", "v", ",", "1"}], "]"}], ",", "v"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"id", "[", "v_", "]"}], ":=", 
+   RowBox[{"AnnotationValue", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"g", ",", "v"}], "}"}], ",", "\"\<ID\>\""}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"diseases", "=", 
+   RowBox[{"SortBy", "[", 
+    RowBox[{"diseases", ",", "id"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"pairs", "=", 
+   RowBox[{"Flatten", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"Subsets", "[", 
+         RowBox[{
+          RowBox[{"SortBy", "[", 
+           RowBox[{
+            RowBox[{"neighbors", "[", "#1", "]"}], ",", "id"}], "]"}], ",", 
+          RowBox[{"{", "2", "}"}]}], "]"}], "&"}], ")"}], "/@", "genes"}], ",",
+      "1"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"counts", "=", 
+   RowBox[{"Counts", "[", "pairs", "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"keys", "=", 
+   RowBox[{"SortBy", "[", 
+    RowBox[{
+     RowBox[{"Keys", "[", "counts", "]"}], ",", 
+     RowBox[{
+      RowBox[{"id", "/@", "#1"}], "&"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"edges", "=", 
+   RowBox[{"UndirectedEdge", "@@@", "keys"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"weights", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"counts", "[", "#1", "]"}], "&"}], ")"}], "/@", "keys"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"partition", "[", "w_", "]"}], ":=", 
+   RowBox[{"BlockRandom", "[", 
+    RowBox[{
+     RowBox[{"SeedRandom", "[", "2026", "]"}], ";", 
+     RowBox[{"FindGraphCommunities", "[", 
+      RowBox[{
+       RowBox[{"Graph", "[", 
+        RowBox[{"diseases", ",", "edges", ",", 
+         RowBox[{"EdgeWeight", "\[Rule]", "w"}]}], "]"}], ",", 
+       RowBox[{"Method", "\[Rule]", "\"\<Modularity\>\""}]}], "]"}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"unit", "=", 
+   RowBox[{"partition", "[", 
+    RowBox[{"ConstantArray", "[", 
+     RowBox[{"1", ",", 
+      RowBox[{"Length", "[", "edges", "]"}]}], "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"weighted", "=", 
+   RowBox[{"partition", "[", "weights", "]"}]}], ";"}]}], "Input",
+ CellLabel->"In[4]:=",ExpressionUUID->"4f08e0e5-be83-bb41-9c56-c7d0d3a021f4"],
+
+Cell["\:0421\:043e\:043f\:043e\:0441\:0442\:0430\:0432\:043b\:0435\:043d\:0438\
+\:0435 \:0441\:043e\:043e\:0431\:0449\:0435\:0441\:0442\:0432", "Subsection",E\
+xpressionUUID->"791860d4-19ca-564f-a1b5-412666f3b95b"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"anchor", "=", 
+   RowBox[{"First", "[", 
+    RowBox[{"MaximalBy", "[", 
+     RowBox[{"unit", ",", "Length"}], "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"jaccard", "[", 
+    RowBox[{"a_", ",", "b_"}], "]"}], ":=", 
+   FractionBox[
+    RowBox[{"Length", "[", 
+     RowBox[{"a", "\[Intersection]", "b"}], "]"}], 
+    RowBox[{"Length", "[", 
+     RowBox[{"a", "\[Union]", "b"}], "]"}]]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"target", "=", 
+   RowBox[{"First", "[", 
+    RowBox[{"MaximalBy", "[", 
+     RowBox[{"weighted", ",", 
+      RowBox[{
+       RowBox[{"jaccard", "[", 
+        RowBox[{"anchor", ",", "#1"}], "]"}], "&"}]}], "]"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ TagBox[GridBox[{
+    {"\"\<\:041f\:043e\:043a\:0430\:0437\:0430\:0442\:0435\:043b\:044c\>\"", \
+"\"\<\:0415\:0434\:0438\:043d\:0438\:0447\:043d\:044b\:0435 \
+\:0432\:0435\:0441\:0430\>\"", "\"\<\:041e\:0431\:0449\:0438\:0435 \:0433\
+\:0435\:043d\:044b\>\""},
+    {"\"\<\:0421\:043e\:043e\:0431\:0449\:0435\:0441\:0442\:0432\:0430\>\"", 
+     RowBox[{"Length", "[", "unit", "]"}], 
+     RowBox[{"Length", "[", "weighted", "]"}]},
+    {"\"\<\:0420\:0430\:0437\:043c\:0435\:0440 \:0433\:0440\:0443\:043f\:043f\
+\:044b\>\"", 
+     RowBox[{"Length", "[", "anchor", "]"}], 
+     RowBox[{"Length", "[", "target", "]"}]},
+    {"\"\<\:0421\:043e\:0432\:043f\:0430\:0434\:0435\:043d\:0438\:0435 ID\>\"", 
+     RowBox[{"Length", "[", 
+      RowBox[{"anchor", "\[Intersection]", "target"}], "]"}], 
+     "\[SpanFromLeft]"},
+    {"\"\<\:0416\:0430\:043a\:043a\:0430\:0440\>\"", 
+     RowBox[{"N", "[", 
+      RowBox[{"jaccard", "[", 
+       RowBox[{"anchor", ",", "target"}], "]"}], "]"}], "\[SpanFromLeft]"}
+   },
+   AutoDelete->False,
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}],
+  "Grid"]}], "Input",
+ CellLabel->"In[15]:=",ExpressionUUID->"2337df34-6b4e-eb45-9825-3f026de3eac2"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {"\<\"\:041f\:043e\:043a\:0430\:0437\:0430\:0442\:0435\:043b\:044c\"\>", \
+"\<\"\:0415\:0434\:0438\:043d\:0438\:0447\:043d\:044b\:0435 \
+\:0432\:0435\:0441\:0430\"\>", "\<\"\:041e\:0431\:0449\:0438\:0435 \:0433\
+\:0435\:043d\:044b\"\>"},
+    {"\<\"\:0421\:043e\:043e\:0431\:0449\:0435\:0441\:0442\:0432\:0430\"\>", 
+     "560", "561"},
+    {"\<\"\:0420\:0430\:0437\:043c\:0435\:0440 \:0433\:0440\:0443\:043f\:043f\
+\:044b\"\>", "108", "101"},
+    {"\<\"\:0421\:043e\:0432\:043f\:0430\:0434\:0435\:043d\:0438\:0435 \
+ID\"\>", "96", "\[SpanFromLeft]"},
+    {"\<\"\:0416\:0430\:043a\:043a\:0430\:0440\"\>", "0.8495575221238938`", 
+     "\[SpanFromLeft]"}
+   },
+   AutoDelete->False,
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Output",
+ CellChangeTimes->{4.005760620971548*^9},
+ CellLabel->"Out[18]=",ExpressionUUID->"05045b0c-4049-ad4f-ae25-931498362194"]
+}, Open  ]]
+},
+WindowSize->{582.6, 488.4},
+WindowMargins->{{279, Automatic}, {Automatic, 40.199999999999996`}},
+Visible->False,
+CellContext->Notebook,
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"b67a619a-bc79-be4c-9e1d-da62cbf8964a"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 229, 2, 70, "Title",ExpressionUUID->"8e7ee6b6-c948-1d4a-99ce-95c6919aa984"],
+Cell[786, 24, 152, 1, 70, "Subsection",ExpressionUUID->"a5bc6203-288d-0a41-bc3d-154931a4d99c"],
+Cell[941, 27, 1014, 30, 70, "Input",ExpressionUUID->"14085cff-3734-fb41-9b31-022dab289207"],
+Cell[1958, 59, 244, 3, 70, "Subsection",ExpressionUUID->"a724c5ff-977e-794f-8b31-9f4b0267c00e"],
+Cell[2205, 64, 2601, 75, 70, "Input",ExpressionUUID->"4f08e0e5-be83-bb41-9c56-c7d0d3a021f4"],
+Cell[4809, 141, 214, 2, 70, "Subsection",ExpressionUUID->"791860d4-19ca-564f-a1b5-412666f3b95b"],
+Cell[CellGroupData[{
+Cell[5048, 147, 2028, 49, 221, "Input",ExpressionUUID->"2337df34-6b4e-eb45-9825-3f026de3eac2"],
+Cell[7079, 198, 996, 20, 107, "Output",ExpressionUUID->"05045b0c-4049-ad4f-ae25-931498362194"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

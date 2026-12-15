@@ -1,0 +1,421 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     15619,        411]
+NotebookOptionsPosition[     14091,        380]
+NotebookOutlinePosition[     14549,        398]
+CellTagsIndexPosition[     14506,        395]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["\:042d\:043a\:0441\:043f\:043e\:0440\:0442 \:043a\:043e\:043d\:0442\
+\:0435\:043a\:0441\:0442\:043e\:0432 \:0434\:043b\:044f ConExp", "Title",Expre\
+ssionUUID->"db9df207-7e98-ff4a-91d1-6b2044fa1c19"],
+
+Cell["\:0418\:0441\:0445\:043e\:0434\:043d\:044b\:0439 \:0433\:0440\:0430\
+\:0444", "Subsection",ExpressionUUID->"654fb7ea-8127-9a4e-a66f-36856babb14b"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"g", "=", 
+   RowBox[{
+   "ResourceData", "[", "\"\<Bipartite Diseasome Network\>\"", "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"diseases", "=", 
+   RowBox[{"Select", "[", 
+    RowBox[{
+     RowBox[{"VertexList", "[", "g", "]"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"AnnotationValue", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"g", ",", "#1"}], "}"}], ",", "\"\<Type\>\""}], "]"}], 
+       "===", "\"\<Disease\>\""}], "&"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"genes", "=", 
+   RowBox[{"Select", "[", 
+    RowBox[{
+     RowBox[{"VertexList", "[", "g", "]"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"AnnotationValue", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"g", ",", "#1"}], "}"}], ",", "\"\<Type\>\""}], "]"}], 
+       "===", "\"\<Entrez\>\""}], "&"}]}], "]"}]}], ";"}]}], "Input",
+ CellLabel->"In[1]:=",ExpressionUUID->"e4594502-3ff0-b546-9be6-13abffb0b1e8"],
+
+Cell["\:0414\:0432\:0435 \:043a\:0440\:0443\:043f\:043d\:0435\:0439\:0448\
+\:0438\:0435 \:0433\:0440\:0443\:043f\:043f\:044b \:043a\:0430\:0436\:0434\
+\:043e\:0439 \:043f\:0440\:043e\:0435\:043a\:0446\:0438\:0438", "Subsection",E\
+xpressionUUID->"5fe314ef-b21b-db45-a5a1-c3532f1c1cf6"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"neighbors", "[", "v_", "]"}], ":=", 
+   RowBox[{"DeleteCases", "[", 
+    RowBox[{
+     RowBox[{"VertexOutComponent", "[", 
+      RowBox[{"g", ",", "v", ",", "1"}], "]"}], ",", "v"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"topTwo", "[", 
+    RowBox[{"vertices_", ",", "opposite_"}], "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"pairs", ",", "projection"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"pairs", "=", 
+       RowBox[{"Flatten", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"Subsets", "[", 
+             RowBox[{
+              RowBox[{"Sort", "[", 
+               RowBox[{"neighbors", "[", "#1", "]"}], "]"}], ",", 
+              RowBox[{"{", "2", "}"}]}], "]"}], "&"}], ")"}], "/@", 
+          "opposite"}], ",", "1"}], "]"}]}], ";", 
+      RowBox[{"projection", "=", 
+       RowBox[{"Graph", "[", 
+        RowBox[{"vertices", ",", 
+         RowBox[{"UndirectedEdge", "@@@", 
+          RowBox[{"Sort", "[", 
+           RowBox[{"DeleteDuplicates", "[", "pairs", "]"}], "]"}]}]}], 
+        "]"}]}], ";", 
+      RowBox[{"Take", "[", 
+       RowBox[{
+        RowBox[{"ReverseSortBy", "[", 
+         RowBox[{
+          RowBox[{"FindGraphCommunities", "[", "projection", "]"}], ",", 
+          "Length"}], "]"}], ",", "2"}], "]"}]}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"diseaseGroups", "=", 
+   RowBox[{"topTwo", "[", 
+    RowBox[{"diseases", ",", "genes"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"geneGroups", "=", 
+   RowBox[{"topTwo", "[", 
+    RowBox[{"genes", ",", "diseases"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{"\"\<\:0411\:043e\:043b\:0435\:0437\:043d\:0438: \>\"", ",", 
+    RowBox[{"Length", "/@", "diseaseGroups"}], 
+    ",", "\"\<; \:0433\:0435\:043d\:044b: \>\"", ",", 
+    RowBox[{"Length", "/@", "geneGroups"}]}], "]"}], ";"}]}], "Input",
+ CellLabel->"In[4]:=",ExpressionUUID->"de157691-aba8-ca4e-941c-6e438dc01b68"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"\:0411\:043e\:043b\:0435\:0437\:043d\:0438: \"\>", "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{"108", ",", "68"}], "}"}], 
+   "\[InvisibleSpace]", "\<\"; \:0433\:0435\:043d\:044b: \"\>", "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{"153", ",", "105"}], "}"}]}],
+  SequenceForm[
+  "\:0411\:043e\:043b\:0435\:0437\:043d\:0438: ", {108, 68}, 
+   "; \:0433\:0435\:043d\:044b: ", {153, 105}],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0057606223438873`*^9},
+ CellLabel->
+  "During evaluation of \
+In[4]:=",ExpressionUUID->"058e6115-290a-6d4d-ba06-12e8e825c103"]
+}, Open  ]],
+
+Cell["\:0412\:044b\:0433\:0440\:0443\:0437\:043a\:0430 CSV \:0438 CXT", \
+"Subsection",ExpressionUUID->"56946432-7e0c-1b43-8994-36fa0f534bef"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"id", "[", "v_", "]"}], ":=", 
+   RowBox[{"AnnotationValue", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"g", ",", "v"}], "}"}], ",", "\"\<ID\>\""}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"folder", "=", 
+   RowBox[{"FileNameJoin", "[", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"NotebookDirectory", "[", "]"}], 
+      ",", "\"\<\:0420\:0435\:0437\:0443\:043b\:044c\:0442\:0430\:0442\:044b\>\
+\""}], "}"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"If", "[", 
+   RowBox[{
+    RowBox[{"!", 
+     RowBox[{"DirectoryQ", "[", "folder", "]"}]}], ",", 
+    RowBox[{"CreateDirectory", "[", "folder", "]"}]}], "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"exportContext", "[", 
+    RowBox[{
+    "group_", ",", "tag_", ",", "rank_", ",", "rowPrefix_", ",", 
+     "columnPrefix_"}], "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "objects", ",", "attributes", ",", "rowIDs", ",", "colIDs", ",", 
+       "matrix", ",", "stem", ",", "csv", ",", "cxt"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"objects", "=", 
+       RowBox[{"SortBy", "[", 
+        RowBox[{"group", ",", "id"}], "]"}]}], ";", 
+      RowBox[{"attributes", "=", 
+       RowBox[{"SortBy", "[", 
+        RowBox[{
+         RowBox[{"Union", "@@", 
+          RowBox[{"neighbors", "/@", "objects"}]}], ",", "id"}], "]"}]}], ";", 
+      RowBox[{"rowIDs", "=", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"rowPrefix", "<>", 
+           RowBox[{"ToString", "[", 
+            RowBox[{"id", "[", "#1", "]"}], "]"}]}], "&"}], ")"}], "/@", 
+        "objects"}]}], ";", 
+      RowBox[{"colIDs", "=", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"columnPrefix", "<>", 
+           RowBox[{"ToString", "[", 
+            RowBox[{"id", "[", "#1", "]"}], "]"}]}], "&"}], ")"}], "/@", 
+        "attributes"}]}], ";", 
+      RowBox[{"matrix", "=", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"With", "[", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"adj", "=", 
+             RowBox[{"neighbors", "[", "obj", "]"}]}], "}"}], ",", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"Boole", "[", 
+               RowBox[{"MemberQ", "[", 
+                RowBox[{"adj", ",", "#1"}], "]"}], "]"}], "&"}], ")"}], "/@", 
+            "attributes"}]}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"obj", ",", "objects"}], "}"}]}], "]"}]}], ";", 
+      RowBox[{"stem", "=", 
+       RowBox[{"tag", "<>", "\"\<_\>\"", "<>", 
+        RowBox[{"ToString", "[", "rank", "]"}]}]}], ";", 
+      RowBox[{"csv", "=", 
+       RowBox[{"Prepend", "[", 
+        RowBox[{
+         RowBox[{"MapThread", "[", 
+          RowBox[{"Prepend", ",", 
+           RowBox[{"{", 
+            RowBox[{"matrix", ",", "rowIDs"}], "}"}]}], "]"}], ",", 
+         RowBox[{"Prepend", "[", 
+          RowBox[{"colIDs", ",", 
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{"tag", "\[Equal]", "\"\<disease\>\""}], 
+             ",", "\"\<Disease_ID\>\"", ",", "\"\<Gene_ID\>\""}], "]"}]}], 
+          "]"}]}], "]"}]}], ";", 
+      RowBox[{"Export", "[", 
+       RowBox[{
+        RowBox[{"FileNameJoin", "[", 
+         RowBox[{"{", 
+          RowBox[{"folder", ",", 
+           RowBox[{"\"\<cluster_\>\"", "<>", "stem", "<>", "\"\<.csv\>\""}]}],
+           "}"}], "]"}], ",", 
+        RowBox[{
+         RowBox[{"StringRiffle", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"StringRiffle", "[", 
+               RowBox[{
+                RowBox[{"ToString", "/@", "#1"}], ",", "\"\<,\>\""}], "]"}], 
+              "&"}], ")"}], "/@", "csv"}], ",", "\"\<\\n\>\""}], "]"}], 
+         "<>", "\"\<\\n\>\""}], ",", "\"\<Text\>\"", ",", 
+        RowBox[{"CharacterEncoding", "\[Rule]", "\"\<ASCII\>\""}]}], "]"}], ";", 
+      RowBox[{"cxt", "=", 
+       RowBox[{"Join", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"\"\<B\>\"", ",", "\"\<\>\"", ",", 
+           RowBox[{"ToString", "[", 
+            RowBox[{"Length", "[", "objects", "]"}], "]"}], ",", 
+           RowBox[{"ToString", "[", 
+            RowBox[{"Length", "[", "attributes", "]"}], "]"}], 
+           ",", "\"\<\>\""}], "}"}], ",", "rowIDs", ",", "colIDs", ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"StringJoin", "[", 
+             RowBox[{"#1", "/.", "\[VeryThinSpace]", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"1", "\[Rule]", "\"\<X\>\""}], ",", 
+                RowBox[{"0", "\[Rule]", "\"\<.\>\""}]}], "}"}]}], "]"}], 
+            "&"}], ")"}], "/@", "matrix"}]}], "]"}]}], ";", 
+      RowBox[{"Export", "[", 
+       RowBox[{
+        RowBox[{"FileNameJoin", "[", 
+         RowBox[{"{", 
+          RowBox[{"folder", ",", 
+           RowBox[{"\"\<context_\>\"", "<>", "stem", "<>", "\"\<.cxt\>\""}]}],
+           "}"}], "]"}], ",", 
+        RowBox[{
+         RowBox[{"StringRiffle", "[", 
+          RowBox[{"cxt", ",", "\"\<\\n\>\""}], "]"}], "<>", "\"\<\\n\>\""}], 
+        ",", "\"\<Text\>\"", ",", 
+        RowBox[{"CharacterEncoding", "\[Rule]", "\"\<ASCII\>\""}]}], "]"}], ";", 
+      RowBox[{"Print", "[", 
+       RowBox[{"stem", ",", "\"\<: \>\"", ",", 
+        RowBox[{"Length", "[", "objects", "]"}], ",", "\"\< \[Times] \>\"", ",", 
+        RowBox[{"Length", "[", "attributes", "]"}], 
+        ",", "\"\<, \:0435\:0434\:0438\:043d\:0438\:0446: \>\"", ",", 
+        RowBox[{"Total", "[", 
+         RowBox[{"Flatten", "[", "matrix", "]"}], "]"}]}], "]"}]}]}], "]"}]}],
+   ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Do", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"exportContext", "[", 
+      RowBox[{
+       RowBox[{
+       "diseaseGroups", "\[LeftDoubleBracket]", "k", 
+        "\[RightDoubleBracket]"}], ",", "\"\<disease\>\"", ",", "k", 
+       ",", "\"\<D_\>\"", ",", "\"\<G_\>\""}], "]"}], ";", 
+     RowBox[{"exportContext", "[", 
+      RowBox[{
+       RowBox[{
+       "geneGroups", "\[LeftDoubleBracket]", "k", "\[RightDoubleBracket]"}], 
+       ",", "\"\<gene\>\"", ",", "k", ",", "\"\<G_\>\"", ",", "\"\<D_\>\""}], 
+      "]"}]}], ",", 
+    RowBox[{"{", 
+     RowBox[{"k", ",", "2"}], "}"}]}], "]"}], ";"}]}], "Input",
+ CellLabel->"In[9]:=",ExpressionUUID->"e7e8ca0a-9269-4f46-9bf0-aa9374da6ae6"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"disease_1\"\>", "\[InvisibleSpace]", "\<\": \"\>", "\[InvisibleSpace]",
+    "108", "\[InvisibleSpace]", "\<\" \[Times] \"\>", "\[InvisibleSpace]", 
+   "185", "\[InvisibleSpace]", "\<\", \:0435\:0434\:0438\:043d\:0438\:0446: \
+\"\>", "\[InvisibleSpace]", "346"}],
+  SequenceForm[
+  "disease_1", ": ", 108, " \[Times] ", 185, 
+   ", \:0435\:0434\:0438\:043d\:0438\:0446: ", 346],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0057606225954056`*^9},
+ CellLabel->
+  "During evaluation of \
+In[9]:=",ExpressionUUID->"40718ced-daa9-bc45-b598-9f2a6e4c461d"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"gene_1\"\>", "\[InvisibleSpace]", "\<\": \"\>", "\[InvisibleSpace]",
+    "153", "\[InvisibleSpace]", "\<\" \[Times] \"\>", "\[InvisibleSpace]", 
+   "121", "\[InvisibleSpace]", "\<\", \:0435\:0434\:0438\:043d\:0438\:0446: \
+\"\>", "\[InvisibleSpace]", "327"}],
+  SequenceForm[
+  "gene_1", ": ", 153, " \[Times] ", 121, 
+   ", \:0435\:0434\:0438\:043d\:0438\:0446: ", 327],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0057606227500515`*^9},
+ CellLabel->
+  "During evaluation of \
+In[9]:=",ExpressionUUID->"e0b39783-25bd-a840-b70d-48a958d5d7be"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"disease_2\"\>", "\[InvisibleSpace]", "\<\": \"\>", "\[InvisibleSpace]",
+    "68", "\[InvisibleSpace]", "\<\" \[Times] \"\>", "\[InvisibleSpace]", 
+   "164", "\[InvisibleSpace]", "\<\", \:0435\:0434\:0438\:043d\:0438\:0446: \
+\"\>", "\[InvisibleSpace]", "246"}],
+  SequenceForm[
+  "disease_2", ": ", 68, " \[Times] ", 164, 
+   ", \:0435\:0434\:0438\:043d\:0438\:0446: ", 246],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005760622867649*^9},
+ CellLabel->
+  "During evaluation of \
+In[9]:=",ExpressionUUID->"0cf419d7-57b7-3d40-a7f5-04df8e6faff2"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"gene_2\"\>", "\[InvisibleSpace]", "\<\": \"\>", "\[InvisibleSpace]",
+    "105", "\[InvisibleSpace]", "\<\" \[Times] \"\>", "\[InvisibleSpace]", 
+   "67", "\[InvisibleSpace]", "\<\", \:0435\:0434\:0438\:043d\:0438\:0446: \"\
+\>", "\[InvisibleSpace]", "183"}],
+  SequenceForm[
+  "gene_2", ": ", 105, " \[Times] ", 67, 
+   ", \:0435\:0434\:0438\:043d\:0438\:0446: ", 183],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0057606229489136`*^9},
+ CellLabel->
+  "During evaluation of \
+In[9]:=",ExpressionUUID->"eb235551-3ecb-da44-a958-bfee0fa05aa3"]
+}, Open  ]]
+},
+WindowSize->{582.6, 488.4},
+WindowMargins->{{279, Automatic}, {Automatic, 40.199999999999996`}},
+Visible->False,
+CellContext->Notebook,
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"dd9fdd1b-6487-dd44-b3f5-617b70d7bd90"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 205, 2, 70, "Title",ExpressionUUID->"db9df207-7e98-ff4a-91d1-6b2044fa1c19"],
+Cell[762, 24, 152, 1, 70, "Subsection",ExpressionUUID->"654fb7ea-8127-9a4e-a66f-36856babb14b"],
+Cell[917, 27, 1014, 30, 70, "Input",ExpressionUUID->"e4594502-3ff0-b546-9be6-13abffb0b1e8"],
+Cell[1934, 59, 285, 3, 70, "Subsection",ExpressionUUID->"5fe314ef-b21b-db45-a5a1-c3532f1c1cf6"],
+Cell[CellGroupData[{
+Cell[2244, 66, 2121, 56, 380, "Input",ExpressionUUID->"de157691-aba8-ca4e-941c-6e438dc01b68"],
+Cell[4368, 124, 627, 15, 22, "Print",ExpressionUUID->"058e6115-290a-6d4d-ba06-12e8e825c103"]
+}, Open  ]],
+Cell[5010, 142, 142, 1, 70, "Subsection",ExpressionUUID->"56946432-7e0c-1b43-8994-36fa0f534bef"],
+Cell[CellGroupData[{
+Cell[5177, 147, 6488, 170, 945, "Input",ExpressionUUID->"e7e8ca0a-9269-4f46-9bf0-aa9374da6ae6"],
+Cell[11668, 319, 604, 13, 22, "Print",ExpressionUUID->"40718ced-daa9-bc45-b598-9f2a6e4c461d"],
+Cell[12275, 334, 598, 13, 22, "Print",ExpressionUUID->"e0b39783-25bd-a840-b70d-48a958d5d7be"],
+Cell[12876, 349, 600, 13, 22, "Print",ExpressionUUID->"0cf419d7-57b7-3d40-a7f5-04df8e6faff2"],
+Cell[13479, 364, 596, 13, 22, "Print",ExpressionUUID->"eb235551-3ecb-da44-a958-bfee0fa05aa3"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
